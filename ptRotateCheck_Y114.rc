@@ -1,0 +1,111 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+#include "afxres.h"
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+LANGUAGE LANG_KOREAN, SUBLANG_DEFAULT
+#pragma code_page(949)
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version - per user request 2026-07-22 ("파일 버전을 5.0.0.1로 빌드해줘"),
+// matching the isMedia "draw_and_log_sample" reference DLL's own file
+// version convention (FILEVERSION/PRODUCTVERSION 5,0,0,1).
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 5,0,0,1
+ PRODUCTVERSION 5,0,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "000903b5"
+        BEGIN
+            VALUE "CompanyName", "Partron"
+            VALUE "FileDescription", "ptRotateCheck_Y114 - Rotate(Z-axis) Check Inspection DLL"
+            VALUE "FileVersion", "5.0.0.1"
+            VALUE "InternalName", "ptRotateCheck_Y114.dll"
+            VALUE "LegalCopyright", "Copyright (c) Partron. All rights reserved."
+            VALUE "OriginalFilename", "ptRotateCheck_Y114.dll"
+            VALUE "ProductName", "ptRotateCheck_Y114"
+            VALUE "ProductVersion", "5.0.0.1"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x9, 949
+    END
+END
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+// Options-only dialog (no live result preview - see DialogOptions.h header
+// comment). Marker Shape uses BS_RADIOBUTTON (manual exclusivity in
+// DialogOptions.cpp), matching this DLL family's established convention.
+//
+
+IDD_DIALOG_OPTIONS DIALOGEX 0, 0, 300, 244
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Options"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    GROUPBOX        "",IDC_GROUP_NAME,7,6,286,14
+
+    // ----- Marker Shape -----
+    GROUPBOX        "Marker Shape",IDC_GROUP_MARKER_SHAPE,7,24,286,28
+    CONTROL         "Circle",IDC_RADIO_MARKER_CIRCLE,"Button",BS_RADIOBUTTON | WS_TABSTOP,20,38,90,10
+    CONTROL         "Square",IDC_RADIO_MARKER_SQUARE,"Button",BS_RADIOBUTTON | WS_TABSTOP,130,38,90,10
+
+    // ----- Detection tolerance / filter -----
+    GROUPBOX        "Detection",IDC_GROUP_DETECT,7,56,286,50
+    LTEXT           "Tolerance(+/-px):",IDC_STATIC,15,71,80,8
+    EDITTEXT        IDC_EDIT_TOLERANCE,100,69,45,12,ES_AUTOHSCROLL
+    LTEXT           "Filter Radius(px):",IDC_STATIC,160,71,80,8
+    EDITTEXT        IDC_EDIT_FILTER_RADIUS,243,69,40,12,ES_AUTOHSCROLL
+    CONTROL         "Reuse Last Frame (Skip Capture)",IDC_CHECK_REUSE_FRAME,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,15,89,220,10
+
+    // ----- 4-point nominal position -----
+    GROUPBOX        "4-Point Nominal Position (px)",IDC_GROUP_POINTS,7,110,286,86
+
+    LTEXT           "P1 (LeftTop)      X:",IDC_STATIC,15,125,80,8
+    EDITTEXT        IDC_EDIT_P1_X,95,123,45,12,ES_AUTOHSCROLL
+    LTEXT           "Y:",IDC_STATIC,145,125,10,8
+    EDITTEXT        IDC_EDIT_P1_Y,158,123,45,12,ES_AUTOHSCROLL
+
+    LTEXT           "P2 (RightTop)     X:",IDC_STATIC,15,143,80,8
+    EDITTEXT        IDC_EDIT_P2_X,95,141,45,12,ES_AUTOHSCROLL
+    LTEXT           "Y:",IDC_STATIC,145,143,10,8
+    EDITTEXT        IDC_EDIT_P2_Y,158,141,45,12,ES_AUTOHSCROLL
+
+    LTEXT           "P3 (LeftBottom)   X:",IDC_STATIC,15,161,80,8
+    EDITTEXT        IDC_EDIT_P3_X,95,159,45,12,ES_AUTOHSCROLL
+    LTEXT           "Y:",IDC_STATIC,145,161,10,8
+    EDITTEXT        IDC_EDIT_P3_Y,158,159,45,12,ES_AUTOHSCROLL
+
+    LTEXT           "P4 (RightBottom)  X:",IDC_STATIC,15,179,80,8
+    EDITTEXT        IDC_EDIT_P4_X,95,177,45,12,ES_AUTOHSCROLL
+    LTEXT           "Y:",IDC_STATIC,145,179,10,8
+    EDITTEXT        IDC_EDIT_P4_Y,158,177,45,12,ES_AUTOHSCROLL
+
+    // ----- Rotation spec -----
+    GROUPBOX        "Rotation Spec (deg)",IDC_GROUP_SPEC,7,200,286,34
+    LTEXT           "Min:",IDC_STATIC,15,216,20,8
+    EDITTEXT        IDC_EDIT_SPEC_MIN,40,214,60,12,ES_AUTOHSCROLL
+    LTEXT           "Max:",IDC_STATIC,160,216,20,8
+    EDITTEXT        IDC_EDIT_SPEC_MAX,185,214,60,12,ES_AUTOHSCROLL
+END

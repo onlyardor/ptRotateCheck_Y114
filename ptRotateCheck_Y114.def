@@ -1,0 +1,6 @@
+; ptRotateCheck_Y114.def : Declares the module parameters for the DLL.
+
+LIBRARY      "ptRotateCheck_Y114"
+
+EXPORTS
+    ; Explicit exports can go here
